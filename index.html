@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Acenet Landing Page</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="custom-fonts">
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+</style>
+<style data-purpose="custom-styles">
+  .bg-gradient-custom {
+    background-color: #ffffff;
+    background-image: url('assets/bg.png');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
+  .text-huge {
+    font-size: clamp(4rem, 15vw, 15rem);
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+  }
+
+  /* ---------------------------------------------------------
+     ACCORDION
+     Rows are collapsed by default. JS toggles the `is-open`
+     class, which drives max-height, the arrow icon and the
+     indicator square via pure CSS transitions.
+  --------------------------------------------------------- */
+  .accordion-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.25s ease;
+    opacity: 0;
+  }
+  .accordion-item.is-open .accordion-panel {
+    max-height: 220px;
+    opacity: 1;
+  }
+  .accordion-item.is-open .accordion-icon {
+    transform: rotate(45deg);
+  }
+  .accordion-icon {
+    transition: transform 0.3s ease;
+  }
+  .accordion-item.is-open .accordion-marker .marker-fill {
+    transform: scaleY(1);
+  }
+  .marker-fill {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s ease;
+  }
+
+  /* Simple toast for the CTA buttons so clicks feel logical/functional */
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    transform: translate(-50%, 20px);
+    background: #000;
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 100;
+  }
+  #toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+</style>
+</head>
+<body class="bg-white text-black antialiased overflow-x-hidden">
+
+<!-- BEGIN: MainHeader -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-8 py-6 bg-white z-50">
+  <div class="flex items-center space-x-12">
+    <!-- Logo -->
+    <a class="w-12 h-auto block" href="#top" aria-label="Acenet home">
+      <img alt="Acenet logo" class="w-10 h-10 block" src="assets/Acenet_logo.svg"/>
+    </a>
+    <!-- Navigation Links -->
+    <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-tight">
+      <a class="nav-link hover:opacity-70 transition-opacity flex items-center group" href="#narrative">
+        <svg class="w-3 h-3 mr-2 transform group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+        Narrative
+      </a>
+      <a class="nav-link hover:opacity-70 transition-opacity flex items-center group" href="#liaison">
+        <svg class="w-3 h-3 mr-2 transform group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+        Liaison
+      </a>
+      <a class="nav-link hover:opacity-70 transition-opacity flex items-center group" href="#repertoire">
+        <svg class="w-3 h-3 mr-2 transform group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+        Repertoire
+      </a>
+    </nav>
+  </div>
+  <!-- CTA Button -->
+  <button type="button" class="cta-btn border border-black/20 rounded-full px-6 py-2 text-sm font-medium hover:bg-black hover:text-white transition-colors duration-300">
+    Let's cook together
+  </button>
+</header>
+<!-- END: MainHeader -->
+
+<div id="top"></div>
+
+<!-- BEGIN: Hero Section -->
+<section class="min-h-screen flex flex-col justify-center items-center px-8 pt-32 pb-24 text-center bg-gradient-custom">
+  <h1 class="text-4xl md:text-6xl lg:text-8xl font-medium tracking-tighter leading-tight max-w-[90vw] mx-auto uppercase">
+    The future needs better taste,<br/>and we build it.
+  </h1>
+  <!-- Team Members Layout -->
+  <div class="mt-32 w-full max-w-7xl mx-auto flex flex-wrap justify-between text-xs font-semibold uppercase tracking-widest text-black/60 px-4">
+    <div class="flex items-center space-x-2 w-full md:w-auto mb-4 md:mb-0 justify-center">
+      <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+      <span>Jeet Solanki</span>
+    </div>
+    <div class="flex items-center space-x-2 w-full md:w-auto mb-4 md:mb-0 justify-center">
+      <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+      <span>Mustakim Adat</span>
+    </div>
+    <div class="flex items-center space-x-2 w-full md:w-auto justify-center">
+      <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+      <span>Aditya Bachhav</span>
+    </div>
+  </div>
+  <div class="mt-40 max-w-3xl mx-auto">
+    <p class="text-xl md:text-3xl font-medium leading-tight">
+      Acenet is the only platform where assets, data,<br/>and permissions can be owned, programmed, and<br/>verified. The result?
+    </p>
+  </div>
+</section>
+<!-- END: Hero Section -->
+
+<!-- BEGIN: Partner Logos Banner -->
+<section class="border-y border-black/10 py-6 overflow-hidden">
+  <div class="flex items-center justify-between px-8 md:px-16 lg:px-32 w-full opacity-60">
+    <span class="font-bold text-sm tracking-wider">FRANKLIN TEMPLETON</span>
+    <span class="font-bold text-xl tracking-tighter">NAVI</span>
+    <span class="font-semibold text-lg">Google</span>
+    <span class="font-medium text-sm flex items-center space-x-2"><span>Sui Group Holdings</span> <div class="w-3 h-3 bg-black rounded-full"></div></span>
+    <span class="font-medium text-sm flex items-center space-x-2"><div class="w-4 h-4 rounded-full border border-black flex items-center justify-center text-[10px]">E</div> <span>Ethena</span></span>
+  </div>
+</section>
+<!-- END: Partner Logos Banner -->
+
+<!-- BEGIN: Works Section -->
+<section id="repertoire" class="py-32 px-8">
+  <div class="flex justify-center mb-16">
+    <div class="flex items-center space-x-2 font-semibold uppercase tracking-widest text-sm">
+      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+      <span>Works</span>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto space-y-24">
+    <!-- Row 1 -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <div class="md:col-span-8 flex flex-col gap-6">
+        <div class="flex gap-6 h-[200px]">
+          <div class="bg-black text-white p-8 rounded-3xl flex-1 flex items-center justify-between">
+            <div class="w-24">
+                <img alt="Acenet logo" class="w-full h-auto invert" src="assets/Acenet_logo.svg"/>
+            </div>
+            <div class="text-[10px] text-white/50">Designed by ACENET</div>
+          </div>
+          <div class="bg-[#0070F3] p-8 rounded-3xl w-[200px] flex items-center justify-center relative overflow-hidden">
+            <div class="w-12 text-black mix-blend-overlay">
+                <img alt="Acenet logo" class="w-full h-auto" src="assets/Acenet_logo.svg"/>
+            </div>
+          </div>
+        </div>
+        <div class="bg-gradient-custom h-[400px] rounded-3xl p-8 flex items-center justify-center relative">
+          <div class="w-32">
+              <img alt="Acenet logo" class="w-full h-auto" src="assets/Acenet_logo.svg"/>
+          </div>
+        </div>
+        <div class="text-xs font-semibold">Identity + <br/> Art Direction</div>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-2">
+        <div class="bg-gradient-custom h-full min-h-[624px] rounded-3xl p-8 flex items-center justify-center relative">
+          <div class="w-24">
+            <img alt="Acenet logo" class="w-full h-auto" src="assets/Acenet_logo.svg"/>
+          </div>
+        </div>
+        <div class="text-xs font-semibold">Identity + <br/> Art Direction</div>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <div class="md:col-span-8 flex flex-col gap-6">
+        <div class="flex gap-6 h-[200px]">
+          <div class="bg-black text-white p-8 rounded-3xl flex-1 flex items-center justify-between">
+            <div class="w-24">
+                <img alt="Acenet logo" class="w-full h-auto invert" src="assets/Acenet_logo.svg"/>
+            </div>
+            <div class="text-[10px] text-white/50">Designed by ACENET</div>
+          </div>
+          <div class="bg-[#0070F3] p-8 rounded-3xl w-[200px] flex items-center justify-center relative overflow-hidden">
+            <div class="w-12 text-black mix-blend-overlay">
+                <img alt="Acenet logo" class="w-full h-auto" src="assets/Acenet_logo.svg"/>
+            </div>
+          </div>
+        </div>
+        <div class="bg-gradient-custom h-[400px] rounded-3xl p-8 flex items-center justify-center relative">
+          <div class="w-32">
+              <img alt="Acenet logo" class="w-full h-auto" src="assets/Acenet_logo.svg"/>
+          </div>
+        </div>
+        <div class="text-xs font-semibold">Identity + <br/> Art Direction</div>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-2">
+        <div class="bg-gradient-custom h-full min-h-[624px] rounded-3xl p-8 flex items-center justify-center relative">
+          <div class="w-24">
+            <img alt="Acenet logo" class="w-full h-auto" src="assets/Acenet_logo.svg"/>
+          </div>
+        </div>
+        <div class="text-xs font-semibold">Identity + <br/> Art Direction</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- END: Works Section -->
+
+<!-- BEGIN: Services Section -->
+<section id="liaison" class="py-32 px-8 flex flex-col items-center text-center">
+  <div class="flex items-center space-x-2 font-semibold uppercase tracking-widest text-sm mb-16">
+    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+    <span>Services</span>
+  </div>
+  <div class="max-w-3xl mx-auto mb-32">
+    <p class="text-xl md:text-3xl font-medium leading-tight">
+      Acenet is the only platform where assets, data,<br/>and permissions can be owned, programmed, and<br/>verified. The result?
+    </p>
+  </div>
+  <!-- Flower Graphic -->
+  <div class="relative w-full max-w-[600px] h-[500px] mx-auto mb-32 flex items-center justify-center">
+    <svg class="absolute inset-0 w-full h-full text-blue-200 stroke-current" fill="none" viewBox="0 0 600 500">
+      <path d="M150 250 C 250 100, 350 100, 300 250" stroke-width="1"></path>
+      <path d="M450 250 C 350 100, 250 100, 300 250" stroke-width="1"></path>
+      <path d="M150 350 C 250 400, 350 400, 300 350" stroke-width="1"></path>
+      <path d="M450 350 C 350 400, 250 400, 300 350" stroke-width="1"></path>
+    </svg>
+    <svg class="relative z-10 w-96 h-96" fill="none" viewBox="0 0 200 200">
+      <path d="M100 100 C 50 20, 20 80, 100 100 Z" fill="url(#blue-grad-1)"></path>
+      <path d="M100 100 C 150 20, 180 80, 100 100 Z" fill="url(#blue-grad-2)"></path>
+      <path d="M100 100 C 20 150, 80 180, 100 100 Z" fill="url(#blue-grad-3)"></path>
+      <path d="M100 100 C 180 150, 120 180, 100 100 Z" fill="url(#blue-grad-4)"></path>
+      <defs>
+        <radialGradient cx="0" cy="0" gradientTransform="translate(60 60) scale(40)" gradientUnits="userSpaceOnUse" id="blue-grad-1" r="1">
+          <stop stop-color="#0080FF"></stop>
+          <stop offset="1" stop-color="#003399"></stop>
+        </radialGradient>
+        <radialGradient cx="0" cy="0" gradientTransform="translate(140 60) scale(40)" gradientUnits="userSpaceOnUse" id="blue-grad-2" r="1">
+          <stop stop-color="#0080FF"></stop>
+          <stop offset="1" stop-color="#003399"></stop>
+        </radialGradient>
+        <radialGradient cx="0" cy="0" gradientTransform="translate(60 140) scale(40)" gradientUnits="userSpaceOnUse" id="blue-grad-3" r="1">
+          <stop stop-color="#0080FF"></stop>
+          <stop offset="1" stop-color="#003399"></stop>
+        </radialGradient>
+        <radialGradient cx="0" cy="0" gradientTransform="translate(140 140) scale(40)" gradientUnits="userSpaceOnUse" id="blue-grad-4" r="1">
+          <stop stop-color="#0080FF"></stop>
+          <stop offset="1" stop-color="#003399"></stop>
+        </radialGradient>
+      </defs>
+    </svg>
+    <div class="absolute top-20 left-10 text-xs font-semibold tracking-wider text-black/60 uppercase">We know<br/>how to fly</div>
+    <div class="absolute top-20 right-10 text-xs font-semibold tracking-wider text-black/60 uppercase">We know<br/>how to fly</div>
+    <div class="absolute bottom-20 left-0 text-xs font-semibold tracking-wider text-black/60 uppercase">We know<br/>how to fly</div>
+    <div class="absolute bottom-20 right-0 text-xs font-semibold tracking-wider text-black/60 uppercase">We know<br/>how to fly</div>
+    <div class="absolute -bottom-10 left-1/2 transform -translate-x-1/2 text-xs font-semibold tracking-wider text-black/60 uppercase">We know how to fly</div>
+  </div>
+</section>
+<!-- END: Services Section -->
+
+<!-- BEGIN: FAQ / Accordion Section -->
+<section id="narrative" class="w-full">
+  <div class="border-t border-black/20" id="accordion" role="list">
+
+    <div class="accordion-item border-b border-black/20" role="listitem">
+      <button type="button" class="accordion-trigger w-full text-left px-8 py-6 flex items-center hover:bg-black/5 transition-colors">
+        <span class="accordion-marker w-8 h-8 bg-black/10 mr-6 flex-shrink-0 relative overflow-hidden">
+          <span class="marker-fill absolute inset-0 bg-black"></span>
+        </span>
+        <h3 class="text-lg md:text-xl font-medium flex-1">Your Website Has One Job. Does It Know What It Is?</h3>
+        <svg class="accordion-icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+      </button>
+      <div class="accordion-panel px-8">
+        <p class="pb-6 text-sm text-black/60 max-w-2xl">Every page on a site should point at one outcome. We audit the funnel, cut what distracts from it, and rebuild the page around a single, obvious next step.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item border-b border-black/20" role="listitem">
+      <button type="button" class="accordion-trigger w-full text-left px-8 py-6 flex items-center hover:bg-black/5 transition-colors">
+        <span class="accordion-marker w-8 h-8 bg-black/10 mr-6 flex-shrink-0 relative overflow-hidden">
+          <span class="marker-fill absolute inset-0 bg-black"></span>
+        </span>
+        <h3 class="text-lg md:text-xl font-medium flex-1">Your CMS Is Either Your Best Friend or Your Biggest Problem</h3>
+        <svg class="accordion-icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+      </button>
+      <div class="accordion-panel px-8">
+        <p class="pb-6 text-sm text-black/60 max-w-2xl">A CMS should make your team faster, not slower. We set up structured content models so edits are safe, fast, and don't need a developer on standby.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item border-b border-black/20" role="listitem">
+      <button type="button" class="accordion-trigger w-full text-left px-8 py-6 flex items-center hover:bg-black/5 transition-colors">
+        <span class="accordion-marker w-8 h-8 bg-black/10 mr-6 flex-shrink-0 relative overflow-hidden">
+          <span class="marker-fill absolute inset-0 bg-black"></span>
+        </span>
+        <h3 class="text-lg md:text-xl font-medium flex-1">From Figma to Live Website: What Actually Happens?</h3>
+        <svg class="accordion-icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+      </button>
+      <div class="accordion-panel px-8">
+        <p class="pb-6 text-sm text-black/60 max-w-2xl">Design tokens, components, and layout logic move straight from Figma into code, so what you approved is what ships, pixel for pixel.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item border-b border-black/20" role="listitem">
+      <button type="button" class="accordion-trigger w-full text-left px-8 py-6 flex items-center hover:bg-black/5 transition-colors">
+        <span class="accordion-marker w-8 h-8 bg-black/10 mr-6 flex-shrink-0 relative overflow-hidden">
+          <span class="marker-fill absolute inset-0 bg-black"></span>
+        </span>
+        <h3 class="text-lg md:text-xl font-medium flex-1">How Long Does A Full Rebuild Actually Take?</h3>
+        <svg class="accordion-icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+      </button>
+      <div class="accordion-panel px-8">
+        <p class="pb-6 text-sm text-black/60 max-w-2xl">Most rebuilds run four to eight weeks from kickoff to launch, depending on how much content and how many custom components are involved.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item border-b border-black/20" role="listitem">
+      <button type="button" class="accordion-trigger w-full text-left px-8 py-6 flex items-center hover:bg-black/5 transition-colors">
+        <span class="accordion-marker w-8 h-8 bg-black/10 mr-6 flex-shrink-0 relative overflow-hidden">
+          <span class="marker-fill absolute inset-0 bg-black"></span>
+        </span>
+        <h3 class="text-lg md:text-xl font-medium flex-1">Do You Handle Hosting And Ongoing Maintenance?</h3>
+        <svg class="accordion-icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+      </button>
+      <div class="accordion-panel px-8">
+        <p class="pb-6 text-sm text-black/60 max-w-2xl">Yes. We offer hosting, uptime monitoring, and a monthly maintenance window for updates, so nothing quietly breaks after launch.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item border-b border-black/20" role="listitem">
+      <button type="button" class="accordion-trigger w-full text-left px-8 py-6 flex items-center hover:bg-black/5 transition-colors">
+        <span class="accordion-marker w-8 h-8 bg-black/10 mr-6 flex-shrink-0 relative overflow-hidden">
+          <span class="marker-fill absolute inset-0 bg-black"></span>
+        </span>
+        <h3 class="text-lg md:text-xl font-medium flex-1">What Makes A Brand Identity Actually Stick?</h3>
+        <svg class="accordion-icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+      </button>
+      <div class="accordion-panel px-8">
+        <p class="pb-6 text-sm text-black/60 max-w-2xl">Consistency, not novelty. The same mark, palette, and voice repeated everywhere is what makes a brand recognizable over time.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item border-b border-black/20" role="listitem">
+      <button type="button" class="accordion-trigger w-full text-left px-8 py-6 flex items-center hover:bg-black/5 transition-colors">
+        <span class="accordion-marker w-8 h-8 bg-black/10 mr-6 flex-shrink-0 relative overflow-hidden">
+          <span class="marker-fill absolute inset-0 bg-black"></span>
+        </span>
+        <h3 class="text-lg md:text-xl font-medium flex-1">Can You Work With Our Existing Design System?</h3>
+        <svg class="accordion-icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+      </button>
+      <div class="accordion-panel px-8">
+        <p class="pb-6 text-sm text-black/60 max-w-2xl">Absolutely. We'll extend your existing tokens and components rather than replace them, so new work stays consistent with what's already live.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- END: FAQ / Accordion Section -->
+
+<!-- BEGIN: Bottom Summary -->
+<section class="py-40 px-8 text-center">
+  <div class="max-w-3xl mx-auto">
+    <p class="text-xl md:text-3xl font-medium leading-tight">
+      Acenet is the only platform where assets, data,<br/>and permissions can be owned, programmed, and<br/>verified. The result?
+    </p>
+  </div>
+</section>
+<!-- END: Bottom Summary -->
+
+<!-- BEGIN: Footer CTA -->
+<footer class="relative min-h-screen flex flex-col justify-end bg-black text-white overflow-hidden pb-12 pt-32">
+  <div class="absolute inset-0 z-0 bg-gradient-custom opacity-80 mix-blend-screen" style="transform: rotate(180deg);"></div>
+  <div class="relative z-10 w-full px-8 text-center flex flex-col items-center">
+    <h2 class="text-2xl md:text-4xl font-medium mb-4">Let's Cook Together!</h2>
+    <div class="text-huge font-black tracking-tighter mb-24 w-full flex justify-center">
+      ACENET
+    </div>
+    <nav class="flex space-x-12 text-sm font-semibold tracking-wider uppercase mb-16">
+      <a class="hover:opacity-70 transition-opacity flex items-center group" href="#narrative">
+        <svg class="w-3 h-3 mr-2 transform group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+        Narrative
+      </a>
+      <a class="hover:opacity-70 transition-opacity flex items-center group" href="#liaison">
+        <svg class="w-3 h-3 mr-2 transform group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+        Liaison
+      </a>
+      <a class="hover:opacity-70 transition-opacity flex items-center group" href="#repertoire">
+        <svg class="w-3 h-3 mr-2 transform group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+        Repertoire
+      </a>
+    </nav>
+    <div class="text-xl md:text-3xl font-medium leading-tight mb-16 max-w-2xl">
+      The future needs better<br/>taste, And we build it.
+    </div>
+    <button type="button" class="cta-btn border border-white/20 rounded-full px-8 py-3 text-sm font-medium hover:bg-white hover:text-black transition-colors duration-300 mb-24 inline-flex items-center space-x-4">
+      <span>Let's cook together</span>
+    </button>
+    <div class="text-xs text-white/40 tracking-wider">
+      ©2026 Copyright Acenet Foundation. All rights reserved
+    </div>
+  </div>
+</footer>
+<!-- END: Footer CTA -->
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // ---------------------------------------------------------
+  // ACCORDION: click a row to open it, click again to close.
+  // Only one row open at a time, matching standard FAQ behavior.
+  // ---------------------------------------------------------
+  document.querySelectorAll('.accordion-item').forEach((item) => {
+    const trigger = item.querySelector('.accordion-trigger');
+    trigger.addEventListener('click', () => {
+      const isOpen = item.classList.contains('is-open');
+
+      document.querySelectorAll('.accordion-item.is-open').forEach((openItem) => {
+        if (openItem !== item) openItem.classList.remove('is-open');
+      });
+
+      item.classList.toggle('is-open', !isOpen);
+    });
+  });
+
+  // ---------------------------------------------------------
+  // CTA BUTTONS: both "Let's cook together" buttons trigger the
+  // same action (swap this out for a mailto:, form, or booking
+  // link whenever you have a real destination for it).
+  // ---------------------------------------------------------
+  const toast = document.getElementById('toast');
+  let toastTimer;
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  document.querySelectorAll('.cta-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      showToast("Thanks — we'll be in touch shortly.");
+    });
+  });
+
+  // ---------------------------------------------------------
+  // NAV LINKS: smooth scroll to in-page sections instead of
+  // dead '#' links.
+  // ---------------------------------------------------------
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href').slice(1);
+      const target = document.getElementById(targetId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
