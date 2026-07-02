@@ -5,11 +5,94 @@ body {
 }
 
 .bg-gradient-custom {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   background-color: #ffffff;
-  background-image: url('assets/bg.png');
-  background-size: cover;
-  background-position: center top;
+}
+
+.bg-gradient-custom::before,
+.bg-gradient-custom::after {
+  content: '';
+  position: absolute;
+  inset: -15% -8%;
+  pointer-events: none;
+}
+
+.bg-gradient-custom::before {
+  z-index: 0;
+  filter: blur(min(9vw, 100px));
+  opacity: 0.95;
+  transform-origin: center top;
+  animation: gradient-blob-float 18s ease-in-out infinite alternate;
+  background-image:
+    linear-gradient(to bottom, #000000 0%, #0060b9 18%, #009dff 55%, rgba(235, 238, 242, 0.5) 85%, rgba(235, 238, 242, 0) 100%),
+    linear-gradient(to bottom, #000000 0%, #0060b9 18%, #009dff 55%, rgba(235, 238, 242, 0.5) 85%, rgba(235, 238, 242, 0) 100%),
+    linear-gradient(to bottom, #000000 0%, #0060b9 18%, #009dff 55%, rgba(235, 238, 242, 0.5) 85%, rgba(235, 238, 242, 0) 100%),
+    linear-gradient(to bottom, #000000 0%, #0060b9 18%, #009dff 55%, rgba(235, 238, 242, 0.5) 85%, rgba(235, 238, 242, 0) 100%),
+    linear-gradient(to bottom, #000000 0%, #0060b9 18%, #009dff 55%, rgba(235, 238, 242, 0.5) 85%, rgba(235, 238, 242, 0) 100%),
+    linear-gradient(to bottom, #000000 0%, #0060b9 18%, #009dff 55%, rgba(235, 238, 242, 0.5) 85%, rgba(235, 238, 242, 0) 100%),
+    linear-gradient(to bottom, #000000 0%, #0060b9 18%, #009dff 55%, rgba(235, 238, 242, 0.5) 85%, rgba(235, 238, 242, 0) 100%);
   background-repeat: no-repeat;
+  background-position:
+    0% 0%,
+    14.2857% 0%,
+    28.5714% 0%,
+    42.8571% 0%,
+    57.1428% 0%,
+    71.4285% 0%,
+    85.7142% 0%;
+  background-size:
+    calc(100% / 7) 64%,
+    calc(100% / 7) 86%,
+    calc(100% / 7) 73%,
+    calc(100% / 7) 58%,
+    calc(100% / 7) 46%,
+    calc(100% / 7) 35%,
+    calc(100% / 7) 23%;
+}
+
+.bg-gradient-custom::after {
+  z-index: 1;
+  inset: 0;
+  background:
+    radial-gradient(circle at 38% 28%, rgba(0, 157, 255, 0.18), transparent 34%),
+    radial-gradient(circle at 62% 12%, rgba(0, 96, 185, 0.18), transparent 30%),
+    radial-gradient(circle at 50% 55%, rgba(255, 255, 255, 0.72), transparent 58%);
+  mix-blend-mode: screen;
+  opacity: 0.8;
+  animation: gradient-blob-drift 14s ease-in-out infinite alternate;
+}
+
+.bg-gradient-custom > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes gradient-blob-float {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(1%, 1.5%, 0) scale(1.04);
+  }
+
+  100% {
+    transform: translate3d(2%, -0.5%, 0) scale(1.02);
+  }
+}
+
+@keyframes gradient-blob-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translate3d(0, -1.5%, 0);
+    opacity: 0.92;
+  }
 }
 
 .text-huge {
